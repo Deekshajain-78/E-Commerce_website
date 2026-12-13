@@ -1,13 +1,34 @@
-import { Download, TrendingUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Download } from 'lucide-react'
+import { adminService } from '../../services/adminService.js'
 import { formatPrice } from '../../utils/format.js'
 
 export default function ReportsPage() {
-  const values = [12,18,15,24,21,29,27,34,31,38,36,42]
+  const [summary, setSummary] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    adminService.getSummary()
+      .then((result) => {
+        if (active) setSummary(result)
+      })
+      .catch((reason) => {
+        if (active) setError(reason?.response?.data?.message || 'Unable to load sales report')
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const sales = summary?.salesSeries || []
+  const categorySales = summary?.categorySales || []
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">Analytics</p><h1 className="mt-1 text-3xl font-black">Sales reports</h1></div><button className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold"><Download size={17} /> Export report</button></div>
-      <div className="mt-7 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Gross sales</p><p className="mt-2 text-2xl font-black">$82,460</p><p className="mt-2 text-xs font-bold text-emerald-600">+14.2% this year</p></div><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Net profit</p><p className="mt-2 text-2xl font-black">$21,840</p><p className="mt-2 text-xs font-bold text-emerald-600">26.5% margin</p></div><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Refunds</p><p className="mt-2 text-2xl font-black">{formatPrice(1240)}</p><p className="mt-2 text-xs font-bold text-slate-400">1.5% of sales</p></div></div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]"><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="flex justify-between"><div><h2 className="font-black">Revenue trend</h2><p className="mt-1 text-xs text-slate-400">Monthly gross revenue</p></div><TrendingUp size={20} className="text-emerald-600" /></div><div className="mt-8 flex h-72 items-end gap-2 sm:gap-3">{values.map((value,index) => <div key={index} className="group relative flex-1"><div className="w-full rounded-t-lg bg-indigo-100 transition group-hover:bg-indigo-500" style={{height:`${value*2}%`}} /><span className="mt-2 block text-center text-[10px] text-slate-400">{['J','F','M','A','M','J','J','A','S','O','N','D'][index]}</span></div>)}</div></section><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 className="font-black">Top products</h2><div className="mt-6 space-y-5">{[['Studio Headphones','$8,420'],['Classic Runner','$7,120'],['Minimal Watch','$6,850'],['Canvas Daypack','$4,980']].map(([name,value],index) => <div key={name} className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-xs font-black">{index+1}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{name}</p><p className="mt-1 text-xs text-slate-400">{value}</p></div></div>)}</div></section></div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">Analytics</p><h1 className="mt-1 text-3xl font-black">Sales reports</h1></div><button onClick={() => window.print()} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold"><Download size={17} /> Export report</button></div>
+      {error && <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+      <div className="mt-7 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Gross sales</p><p className="mt-2 text-2xl font-black">{formatPrice(summary?.totalSales || 0)}</p></div><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Total orders</p><p className="mt-2 text-2xl font-black">{summary?.totalOrders || 0}</p></div><div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Average order</p><p className="mt-2 text-2xl font-black">{formatPrice(summary?.averageOrderValue || 0)}</p></div></div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]"><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 className="font-black">Revenue trend</h2><div className="mt-8 flex h-72 items-end gap-2">{sales.map((point) => { const max = Math.max(...sales.map((item) => Number(item.revenue) || 0), 1); const height = Math.max(4, (Number(point.revenue) / max) * 100); return <div key={point.period} className="flex min-w-0 flex-1 flex-col items-center"><div className="w-full rounded-t-lg bg-indigo-400" style={{ height: `${height}%` }} title={formatPrice(point.revenue)} /><span className="mt-2 text-[9px] text-slate-400">{point.period.slice(5)}</span></div> })}</div></section><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 className="font-black">Top categories</h2><div className="mt-6 space-y-5">{categorySales.map((item) => <div key={item.category} className="flex justify-between gap-3"><p className="text-sm font-bold">{item.category}</p><p className="text-sm text-slate-500">{formatPrice(item.revenue)}</p></div>)}</div></section></div>
     </div>
   )
 }

@@ -8,6 +8,7 @@ export default function AdminTableToolbar({
   filter,
   onFilter,
   filterOptions = [],
+  onExport,
 }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -21,7 +22,7 @@ export default function AdminTableToolbar({
           <select value={filter} onChange={(event) => onFilter(event.target.value)} className="h-11 rounded-xl border border-slate-200 bg-white pl-9 pr-8 text-sm outline-none">{filterOptions.map((option) => <option key={option}>{option}</option>)}</select>
         </div>
       )}
-      <button type="button" className="hidden h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold sm:flex"><Download size={16} /> Export</button>
+      {onExport && <button type="button" onClick={onExport} className="hidden h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold sm:flex"><Download size={16} /> Export</button>}
       {onAdd && <button type="button" onClick={onAdd} className="h-11 rounded-xl bg-slate-950 px-4 text-sm font-bold text-white"><span className="flex items-center justify-center gap-2"><Plus size={17} /> {addLabel}</span></button>}
     </div>
   )

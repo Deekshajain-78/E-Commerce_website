@@ -35,10 +35,16 @@ export default function ProductCard({ product, className = '' }) {
         </button>
         <button
           type="button"
-          onClick={() => addItem(product)}
+          onClick={() => {
+            if (product.sizeType && product.sizeType !== 'none') {
+              window.location.href = `/products/${product.id}`
+            } else {
+              addItem(product).catch(() => {})
+            }
+          }}
           className="absolute bottom-3 left-3 right-3 flex translate-y-3 items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-sm font-bold text-white opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100"
         >
-          <ShoppingBag size={17} /> Add to bag
+          <ShoppingBag size={17} /> {product.sizeType && product.sizeType !== 'none' ? 'Select size' : 'Add to bag'}
         </button>
       </div>
       <div className="pt-4">

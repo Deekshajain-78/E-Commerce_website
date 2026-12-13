@@ -4,10 +4,12 @@ import com.example.E_Commerce.dto.ProductRequest;
 import com.example.E_Commerce.dto.ProductResponse;
 import com.example.E_Commerce.entity.Category;
 import com.example.E_Commerce.entity.Product;
+import com.example.E_Commerce.entity.ProductImage;
 import com.example.E_Commerce.exception.DuplicateResourceException;
 import com.example.E_Commerce.exception.ResourceNotFoundException;
 import com.example.E_Commerce.mapper.ProductMapper;
 import com.example.E_Commerce.repository.CategoryRepository;
+import com.example.E_Commerce.repository.ProductImageRepository;
 import com.example.E_Commerce.repository.ProductRepository;
 import com.example.E_Commerce.service.ProductService;
 import jakarta.persistence.criteria.Predicate;
@@ -27,15 +29,18 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
+    private final ProductImageRepository productImageRepository;
 
     public ProductServiceImpl(
             ProductRepository productRepository,
             CategoryRepository categoryRepository,
-            ProductMapper productMapper
+            ProductMapper productMapper,
+            ProductImageRepository productImageRepository
     ) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.productMapper = productMapper;
+        this.productImageRepository = productImageRepository;
     }
 
     @Override
@@ -110,6 +115,7 @@ public class ProductServiceImpl implements ProductService {
         Product product = new Product();
         applyRequest(product, request, category);
         Product saved = productRepository.save(product);
+        saveImage(saved, request.imageUrl());
         return productMapper.toResponse(saved);
     }
 
@@ -124,6 +130,7 @@ public class ProductServiceImpl implements ProductService {
         Category category = resolveCategory(request.categoryId());
         applyRequest(product, request, category);
         Product saved = productRepository.save(product);
+        saveImage(saved, request.imageUrl());
         return productMapper.toResponse(saved);
     }
 
@@ -173,6 +180,30 @@ public class ProductServiceImpl implements ProductService {
                 throw new DuplicateResourceException("A product already exists with slug: " + slug);
             }
         });
+    }
+
+    private void saveImage(Product product, String imageUrl) {
+        if (imageUrl == null || imageUrl.isBlank()) return;
+
+        List<ProductImage> existing = productImageRepository
+                .findByProductIdOrderByDisplayOrderAsc(product.getId());
+
+        if (existing.isEmpty()) {
+            ProductImage image = new ProductImage();
+            image.setProduct(product);
+            image.setImageUrl(imageUrl.trim());
+            image.setAltText(product.getName());
+            image.setDisplayOrder((short) 0);
+            image.setPrimary(true);
+            productImageRepository.save(image);
+        } else {
+            ProductImage primary = existing.stream()
+                    .filter(ProductImage::isPrimary)
+                    .findFirst()
+                    .orElse(existing.get(0));
+            primary.setImageUrl(imageUrl.trim());
+            productImageRepository.save(primary);
+        }
     }
 
     private void validatePriceRange(BigDecimal minPrice, BigDecimal maxPrice) {

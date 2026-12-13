@@ -1,9 +1,22 @@
 import { ArrowRight, ShieldCheck, Truck, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
-import { categories, products } from '../../utils/mockData.js'
+import { categoryService } from '../../services/categoryService.js'
+import { productService } from '../../services/productService.js'
+import { useAsync } from '../../hooks/useAsync.js'
+import { adaptProduct } from '../../utils/productAdapter.js'
 
 export default function HomePage() {
+  const categoriesRequest = useAsync(() => categoryService.getAll(), 'categories')
+  const productsRequest = useAsync(
+    async () => {
+      const page = await productService.getAll({ page: 0, size: 8, sortBy: 'name', sortDirection: 'ASC', available: true })
+      return (page?.content || []).map((product, index) => adaptProduct(product, index))
+    },
+    'home-products',
+  )
+  const categories = categoriesRequest.data || []
+  const products = productsRequest.data || []
   return (
     <main>
       <section className="relative isolate overflow-hidden bg-slate-950">
@@ -21,7 +34,7 @@ export default function HomePage() {
 
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-100 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 py-5 sm:justify-center"><Truck size={20} /><div><p className="text-sm font-bold">Free delivery</p><p className="text-xs text-slate-500">On orders over $100</p></div></div>
+          <div className="flex items-center gap-3 py-5 sm:justify-center"><Truck size={20} /><div><p className="text-sm font-bold">Free delivery</p><p className="text-xs text-slate-500">On orders over ₹5,000</p></div></div>
           <div className="flex items-center gap-3 py-5 sm:justify-center"><RotateCcw size={20} /><div><p className="text-sm font-bold">Easy returns</p><p className="text-xs text-slate-500">Within 30 days</p></div></div>
           <div className="flex items-center gap-3 py-5 sm:justify-center"><ShieldCheck size={20} /><div><p className="text-sm font-bold">Secure checkout</p><p className="text-xs text-slate-500">Protected payments</p></div></div>
         </div>
@@ -30,9 +43,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Discover</p><h2 className="mt-2 text-3xl font-black tracking-tight">Shop by category</h2></div><Link to="/products" className="hidden items-center gap-2 text-sm font-bold sm:flex">All categories <ArrowRight size={16} /></Link></div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((category) => (
+          {categoriesRequest.loading && [1,2,3,4,5].map((item) => <div key={item} className="aspect-[4/5] animate-pulse rounded-2xl bg-slate-200" />)}
+          {!categoriesRequest.loading && categories.map((category) => (
             <Link key={category.id} to={`/category/${category.slug}`} className="group">
-              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100"><img src={category.image} alt={category.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100"><img src={`https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85`} alt={category.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
               <h3 className="mt-3 font-bold">{category.name}</h3>
               <p className="mt-1 text-xs text-slate-500">{category.description}</p>
             </Link>
@@ -43,7 +57,10 @@ export default function HomePage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Curated selection</p><h2 className="mt-2 text-3xl font-black tracking-tight">Popular right now</h2></div><Link to="/products" className="flex items-center gap-2 text-sm font-bold">View all <ArrowRight size={16} /></Link></div>
-          <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">{products.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} />)}</div>
+          {productsRequest.loading ? <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[1,2,3,4].map((item) => <div key={item} className="aspect-[4/5] animate-pulse rounded-2xl bg-slate-200" />)}</div>
+            : productsRequest.error ? <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{productsRequest.error}</div>
+            : products.length ? <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">{products.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} />)}</div>
+            : <div className="mt-8 rounded-2xl border border-dashed border-slate-300 py-12 text-center text-slate-500">No products are available yet.</div>}
         </div>
       </section>
 

@@ -13,6 +13,7 @@ public record ProductResponse(
         String description,
         BigDecimal price,
         boolean active,
+        String imageUrl,
         Instant createdAt,
         Instant updatedAt
 ) {

@@ -194,3 +194,32 @@ SELECT order_id,
 FROM orders
 WHERE order_number = 'ORD-2026-0001'
 ON CONFLICT DO NOTHING;
+
+INSERT INTO products (
+    category_id,
+    sku,
+    name,
+    slug,
+    description,
+    price,
+    is_active
+)
+SELECT
+    category_id,
+    'NEW-PRODUCT-001',
+    'Wireless Earbuds',
+    'wireless-earbuds',
+    'Premium wireless earbuds with noise reduction.',
+    1500,
+    TRUE
+FROM categories
+WHERE slug = 'electronics'
+ON CONFLICT (sku) DO NOTHING;
+
+INSERT INTO inventory (product_id, quantity, reserved_quantity)
+SELECT product_id, 25, 0
+FROM products
+WHERE sku = 'NEW-PRODUCT-001'
+ON CONFLICT (product_id) DO UPDATE
+SET quantity = EXCLUDED.quantity,
+    reserved_quantity = EXCLUDED.reserved_quantity;

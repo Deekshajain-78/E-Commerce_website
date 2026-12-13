@@ -4,11 +4,13 @@ import {
   Bell, Boxes, ChevronDown, LayoutDashboard, Menu, Package,
   ReceiptText, Search, Settings, ShoppingBag, Users, X,
 } from 'lucide-react'
+import { useAuth } from '../../hooks/useAuth.js'
 
 export default function AdminLayout() {
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const navigate = useNavigate()
+  const { logout } = useAuth()
   const linkClass = ({ isActive }) =>
     `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
       isActive ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-950'
@@ -41,7 +43,7 @@ export default function AdminLayout() {
         </nav>
         <div className="m-4 rounded-2xl bg-slate-950 p-4 text-white">
           <p className="text-xs text-slate-400">Monthly target</p>
-          <div className="mt-2 flex items-end justify-between"><strong className="text-xl">$48.2k</strong><span className="text-xs text-emerald-400">82%</span></div>
+          <div className="mt-2 flex items-end justify-between"><strong className="text-xl">₹48.2k</strong><span className="text-xs text-emerald-400">82%</span></div>
           <div className="mt-3 h-1.5 rounded-full bg-white/10"><div className="h-full w-[82%] rounded-full bg-indigo-400" /></div>
         </div>
         <Link to="/" className="mx-4 mb-5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-100">
@@ -63,7 +65,7 @@ export default function AdminLayout() {
                 <div className="hidden text-left sm:block"><p className="text-sm font-bold">Alex Morgan</p><p className="text-xs text-slate-400">Administrator</p></div>
                 <ChevronDown size={15} className="hidden text-slate-400 sm:block" />
               </button>
-              {profileOpen && <div className="absolute right-0 mt-2 w-44 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><button onClick={() => navigate('/admin/profile')} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50">Admin profile</button><button className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50">Sign out</button></div>}
+              {profileOpen && <div className="absolute right-0 mt-2 w-44 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><button onClick={() => navigate('/admin/profile')} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50">Admin profile</button><button onClick={() => { logout(); navigate('/') }} className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50">Sign out</button></div>}
             </div>
           </div>
         </header>

@@ -20,8 +20,8 @@ import java.math.BigDecimal;
 @Table(
         name = "cart_items",
         uniqueConstraints = @UniqueConstraint(
-                name = "cart_items_cart_product_unique",
-                columnNames = {"cart_id", "product_id"}
+                name = "cart_items_cart_product_size_unique",
+                columnNames = {"cart_id", "product_id", "size"}
         )
 )
 public class CartItem extends AuditableEntity {
@@ -50,6 +50,9 @@ public class CartItem extends AuditableEntity {
     @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice;
 
+    @Column(name = "size", length = 10)
+    private String size;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Cart getCart() { return cart; }
@@ -60,4 +63,6 @@ public class CartItem extends AuditableEntity {
     public void setQuantity(Integer quantity) { this.quantity = quantity; }
     public BigDecimal getUnitPrice() { return unitPrice; }
     public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public String getSize() { return size; }
+    public void setSize(String size) { this.size = size; }
 }

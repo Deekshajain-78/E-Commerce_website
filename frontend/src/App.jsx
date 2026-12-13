@@ -12,6 +12,7 @@ import RegisterPage from './customer/pages/RegisterPage.jsx'
 import CheckoutPage from './customer/pages/CheckoutPage.jsx'
 import CustomerOrdersPage from './customer/pages/OrdersPage.jsx'
 import ProfilePage from './customer/pages/ProfilePage.jsx'
+import ReturnsPage from './customer/pages/ReturnsPage.jsx'
 import DashboardPage from './admin/pages/DashboardPage.jsx'
 import AdminProductsPage from './admin/pages/AdminProductsPage.jsx'
 import CategoriesPage from './admin/pages/CategoriesPage.jsx'
@@ -22,7 +23,9 @@ import ReportsPage from './admin/pages/ReportsPage.jsx'
 import AdminProfilePage from './admin/pages/AdminProfilePage.jsx'
 import AddProductPage from './admin/pages/AddProductPage.jsx'
 import EditProductPage from './admin/pages/EditProductPage.jsx'
+import OrderDetailPage from './customer/pages/OrderDetailPage.jsx'
 import NotFoundPage from './components/NotFoundPage.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 export default function App() {
   return (
@@ -31,16 +34,19 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
-        <Route path="/cart" element={<CartPage />} />
+        <Route path="/cart" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />
         <Route path="/category/:slug" element={<CategoryPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/orders" element={<CustomerOrdersPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+        <Route path="/orders" element={<ProtectedRoute><CustomerOrdersPage /></ProtectedRoute>} />
+        <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailPage /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+        <Route path="/returns" element={<ReturnsPage />} />
       </Route>
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin" element={<ProtectedRoute adminOnly><AdminLayout /></ProtectedRoute>}>
         <Route index element={<DashboardPage />} />
         <Route path="products" element={<AdminProductsPage />} />
         <Route path="products/add" element={<AddProductPage />} />

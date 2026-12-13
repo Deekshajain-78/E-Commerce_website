@@ -27,6 +27,9 @@ public record ProductRequest(
         @NotNull @DecimalMin("0.00")
         BigDecimal price,
 
-        Boolean active
+        Boolean active,
+
+        @Size(max = 2048)
+        String imageUrl
 ) {
 }
