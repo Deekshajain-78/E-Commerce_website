@@ -62,9 +62,9 @@ export default function CustomerLayout() {
                 Sign in
               </Link>
             )}
-            <button className="relative hidden h-10 w-10 place-items-center rounded-full hover:bg-slate-100 sm:grid" aria-label="Wishlist">
+            <Link to="/profile?tab=wishlist" className="relative hidden h-10 w-10 place-items-center rounded-full hover:bg-slate-100 sm:grid" aria-label="Wishlist">
               <Heart size={20} />{ids.length > 0 && <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-indigo-600 px-1 text-[9px] font-bold text-white">{ids.length}</span>}
-            </button>
+            </Link>
             <Link to="/cart" className="relative grid h-10 w-10 place-items-center rounded-full hover:bg-slate-100" aria-label="Cart">
               <ShoppingBag size={20} />{cartCount > 0 && <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-slate-950 px-1 text-[9px] font-bold text-white">{cartCount}</span>}
             </Link>

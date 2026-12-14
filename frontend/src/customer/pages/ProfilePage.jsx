@@ -1,6 +1,6 @@
 import { Heart, Package, PackageCheck, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Input from '../../components/Input.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useWishlist } from '../../hooks/useWishlist.js'
@@ -205,7 +205,9 @@ function SettingsTab() {
 
 // ── Main ProfilePage ──────────────────────────────────────────
 export default function ProfilePage() {
-  const [tab, setTab] = useState('profile')
+  const [searchParams] = useSearchParams()
+  const initialTab = searchParams.get('tab') || 'profile'
+  const [tab, setTab] = useState(initialTab)
   const { user } = useAuth()
 
   const panels = { profile: <ProfileTab />, orders: <OrdersTab />, wishlist: <WishlistTab /> }
