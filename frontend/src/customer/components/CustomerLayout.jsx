@@ -30,7 +30,7 @@ export default function CustomerLayout() {
           <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center lg:hidden" aria-label="Toggle navigation">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <Link to="/" className="shrink-0 text-2xl font-black tracking-[-0.04em] text-slate-950">Jain<span className="text-indigo-600">Cart</span></Link>
+          <Link to="/" className="shrink-0 text-2xl font-black tracking-[-0.04em] text-slate-950">Naxo<span className="text-indigo-600">Kart</span></Link>
           <nav className="hidden items-center gap-7 lg:flex">
             <NavLink to="/" className={navClass}>New</NavLink>
             <NavLink to="/products" className={navClass}>Shop</NavLink>
@@ -88,12 +88,12 @@ export default function CustomerLayout() {
       <Outlet />
       <footer className="mt-20 bg-slate-950 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
-          <div><Link to="/" className="text-2xl font-black tracking-tight">JainCart</Link><p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">Modern essentials designed for considered everyday living.</p></div>
+          <div><Link to="/" className="text-2xl font-black tracking-tight">NaxoKart</Link><p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">Modern essentials designed for considered everyday living.</p></div>
           <div><p className="text-sm font-bold">Shop</p><div className="mt-4 space-y-3 text-sm text-slate-400"><Link className="block" to="/products">New arrivals</Link><Link className="block" to="/products">Best sellers</Link><Link className="block" to="/category/fashion">Fashion</Link></div></div>
           <div><p className="text-sm font-bold">Help</p><div className="mt-4 space-y-3 text-sm text-slate-400"><Link className="block" to="/orders">Track order</Link><Link className="block" to="/profile">Account</Link><Link className="block" to="/returns">Returns</Link></div></div>
           <div><p className="text-sm font-bold">Stay inspired</p><div className="mt-4 flex"><input className="min-w-0 flex-1 rounded-l-lg border border-slate-700 bg-slate-900 px-3 text-sm" placeholder="Email address" /><button className="rounded-r-lg bg-white px-3 text-sm font-bold text-slate-950">Join</button></div></div>
         </div>
-        <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">© 2026 JainCart. All rights reserved.</div>
+        <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">© 2026 NaxoKart. All rights reserved.</div>
       </footer>
     </div>
   )

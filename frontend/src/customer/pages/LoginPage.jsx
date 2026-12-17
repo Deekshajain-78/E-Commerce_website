@@ -42,7 +42,7 @@ export default function LoginPage() {
             <Input label="Password" type="password" required value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} placeholder="••••••••" />
           </div>
           <button disabled={submitting} className="mt-6 h-12 w-full rounded-full bg-slate-950 text-sm font-bold text-white disabled:opacity-50">{submitting ? 'Signing in...' : 'Sign in'}</button>
-          <p className="mt-6 text-center text-sm text-slate-500">New to JainCart? <Link to="/register" className="font-bold text-slate-950">Create account</Link></p>
+          <p className="mt-6 text-center text-sm text-slate-500">New to NaxoKart? <Link to="/register" className="font-bold text-slate-950">Create account</Link></p>
         </form>
       </div>
     </main>

@@ -55,7 +55,7 @@ export default function ProductDetailPage() {
             <span className="text-sm text-slate-500">{product.rating} reviews</span>
           </div>
           <div className="mt-6 flex items-baseline gap-3"><span className="text-3xl font-black">{formatPrice(product.price)}</span></div>
-          <p className="mt-6 leading-7 text-slate-600">{product.description || 'A carefully selected product from the JainCart collection.'}</p>
+          <p className="mt-6 leading-7 text-slate-600">{product.description || 'A carefully selected product from the NaxoKart collection.'}</p>
           <div className="mt-7"><p className="mb-3 text-sm font-bold">Availability</p><span className={`rounded-full px-3 py-1 text-xs font-bold ${product.active ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>{product.active ? 'In stock' : 'Unavailable'}</span></div>
 
           {sizes.length > 0 && (

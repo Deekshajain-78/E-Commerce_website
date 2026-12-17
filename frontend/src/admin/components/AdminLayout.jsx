@@ -30,7 +30,7 @@ export default function AdminLayout() {
       {open && <button className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => setOpen(false)} aria-label="Close sidebar" />}
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-20 items-center justify-between px-6">
-          <Link to="/admin" className="text-xl font-black tracking-tight">Jain<span className="text-indigo-600">Cart</span> <span className="text-slate-400">Admin</span></Link>
+          <Link to="/admin" className="text-xl font-black tracking-tight">Naxo<span className="text-indigo-600">Kart</span> <span className="text-slate-400">Admin</span></Link>
           <button onClick={() => setOpen(false)} className="lg:hidden"><X size={20} /></button>
         </div>
         <nav className="flex-1 space-y-1 px-4">

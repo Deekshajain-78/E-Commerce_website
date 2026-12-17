@@ -37,7 +37,7 @@ function ProfileTab() {
         lastName:  form.lastName.trim(),
         phone:     form.phone?.trim() || null,
       })
-      localStorage.setItem('jaincart_auth', JSON.stringify(updated))
+      localStorage.setItem('naxokart_auth', JSON.stringify(updated))
       setSuccess('Profile updated successfully.')
     } catch (err) {
       const msg = err?.response?.data?.message

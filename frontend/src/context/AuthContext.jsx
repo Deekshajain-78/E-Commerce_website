@@ -5,19 +5,19 @@ import { authService } from '../services/authService.js'
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('jaincart_auth')) || null
+      return JSON.parse(localStorage.getItem('naxokart_auth')) || null
     } catch {
       return null
     }
   })
   const [loading, setLoading] = useState(() => Boolean(
-    JSON.parse(localStorage.getItem('jaincart_auth'))?.accessToken
+    JSON.parse(localStorage.getItem('naxokart_auth'))?.accessToken
   ))
 
   useEffect(() => {
     let storedToken = null
     try {
-      storedToken = JSON.parse(localStorage.getItem('jaincart_auth'))?.accessToken
+      storedToken = JSON.parse(localStorage.getItem('naxokart_auth'))?.accessToken
     } catch {
       storedToken = null
     }
@@ -28,13 +28,13 @@ export function AuthProvider({ children }) {
       .then((current) => {
         if (active) {
           setAuth(current)
-          localStorage.setItem('jaincart_auth', JSON.stringify(current))
+          localStorage.setItem('naxokart_auth', JSON.stringify(current))
         }
       })
       .catch(() => {
         if (active) {
           setAuth(null)
-          localStorage.removeItem('jaincart_auth')
+          localStorage.removeItem('naxokart_auth')
         }
       })
       .finally(() => {
@@ -49,14 +49,14 @@ export function AuthProvider({ children }) {
   const login = async (payload) => {
     const result = await authService.login(payload)
     setAuth(result)
-    localStorage.setItem('jaincart_auth', JSON.stringify(result))
+    localStorage.setItem('naxokart_auth', JSON.stringify(result))
     return result
   }
 
   const register = async (payload) => {
     const result = await authService.register(payload)
     setAuth(result)
-    localStorage.setItem('jaincart_auth', JSON.stringify(result))
+    localStorage.setItem('naxokart_auth', JSON.stringify(result))
     return result
   }
 
@@ -64,7 +64,7 @@ export function AuthProvider({ children }) {
     try {
       await authService.logout()
     } catch {
-      localStorage.removeItem('jaincart_auth')
+      localStorage.removeItem('naxokart_auth')
     }
     setAuth(null)
     localStorage.removeItem('jaincart_auth')

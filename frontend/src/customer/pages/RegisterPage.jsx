@@ -34,7 +34,7 @@ export default function RegisterPage() {
     <main className="grid min-h-[720px] place-items-center px-4 py-16">
       <form className="w-full max-w-lg rounded-3xl bg-white p-7 shadow-sm sm:p-10" onSubmit={submit}>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Create account</p>
-        <h1 className="mt-2 text-3xl font-black">Join JainCart</h1>
+        <h1 className="mt-2 text-3xl font-black">Join NaxoKart</h1>
         {error && <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <Input label="First name" required value={form.firstName} onChange={(event) => setForm({ ...form, firstName: event.target.value })} placeholder="Alex" />

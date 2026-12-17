@@ -29,7 +29,7 @@ export const authService = {
     try {
       await apiClient.post('/api/auth/logout')
     } finally {
-      localStorage.removeItem('jaincart_auth')
+      localStorage.removeItem('naxokart_auth')
     }
   },
 }

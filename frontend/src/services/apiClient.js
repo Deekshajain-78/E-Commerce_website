@@ -8,7 +8,7 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   try {
-    const stored = JSON.parse(localStorage.getItem('jaincart_auth'))
+    const stored = JSON.parse(localStorage.getItem('naxokart_auth'))
     if (stored?.accessToken) {
       config.headers.Authorization = `Bearer ${stored.accessToken}`
     }
